@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+</head>
+<body>
+<script type="module">
+import { login } from "./services/authServices.js";
+let data = {
+    "username":"mai12dd32222222222222222222222",
+    "pass":"123456"
+};
+const testLogin = async (loginData) => {
+            console.log("Đang gửi dữ liệu login:", loginData);
+            try {
+                
+                let result = await login(loginData); 
+                
+                console.log("Đăng nhập thành công!", result);
+                console.log("Đăng nhập thành công! Check LocalStorage nhé.");
+            }
+            catch (error) {
+                
+                console.error("Lỗi đăng nhập:", error.response ? error.response.data : error);
+            }
+        }
+
+        
+        testLogin(data);
+</script>
+</body>
+</html>

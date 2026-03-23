@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopNexus - Chi tiết sản phẩm</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./assets/css/style.css">
+    <style>
+        .product-detail-container {
+            display: flex;
+            gap: 50px;
+            margin-top: 40px;
+            margin-bottom: 80px;
+        }
+        @media (max-width: 900px) {
+            .product-detail-container { flex-direction: column; gap: 30px; }
+        }
+        .product-gallery {
+            flex: 1;
+            background: #fff;
+            padding: 30px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .main-image {
+            width: 100%;
+            height: 450px;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+        }
+        .product-info-detail {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .detail-category {
+            color: var(--primary-color);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+        }
+        .detail-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--dark-color);
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+        .detail-price-box {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .detail-price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+        }
+        .detail-old-price {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+            font-weight: 500;
+        }
+        .detail-description {
+            font-size: 1.05rem;
+            color: var(--text-color);
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+        .qty-btn {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        .qty-btn:hover {
+            background: var(--bg-color);
+        }
+        .qty-input {
+            width: 70px;
+            height: 45px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 1.1rem;
+            font-weight: 700;
+            outline: none;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        .btn-large {
+            padding: 18px 30px;
+            font-size: 1.15rem;
+            flex: 1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-logo">
+                <i class="fa-solid fa-store"></i> ShopNexus
+            </a>
+            <ul class="navbar-menu">
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="product.html" class="active">Sản phẩm</a></li>
+                <li><a href="index.html#categories">Danh mục</a></li>
+            </ul>
+            <div class="navbar-actions">
+                <a href="#" class="btn btn-outline"><i class="fa-solid fa-cart-shopping"></i> Giỏ hàng (0)</a>
+                <a href="logout.html" class="btn btn-primary"><i class="fa-solid fa-user"></i> Tài khoản</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header placeholder -->
+    <div style="margin-top: 100px;"></div>
+
+    <!-- Product Detail Section -->
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb" style="margin-bottom: 20px;">
+            <a href="index.html">Trang chủ</a> <span>/</span> 
+            <a href="product.html">Sản phẩm</a> <span>/</span> 
+            <span id="breadcrumb-title" style="color: var(--dark-color);">Đang tải...</span>
+        </div>
+
+        <div id="loader" class="loader"></div>
+        
+        <div id="detail-content" class="product-detail-container" style="display: none;">
+            <!-- Gallery -->
+            <div class="product-gallery">
+                <img id="detail-image" src="" alt="Sản phẩm" class="main-image">
+            </div>
+            
+            <!-- Info -->
+            <div class="product-info-detail">
+                <div id="detail-category" class="detail-category">Danh mục</div>
+                <h1 id="detail-title" class="detail-title">Đang tải...</h1>
+                
+                <div class="detail-price-box">
+                    <span id="detail-price" class="detail-price">0đ</span>
+                    <span id="detail-old-price" class="detail-old-price"></span>
+                </div>
+                
+                <div id="detail-description" class="detail-description">
+                    ...
+                </div>
+                
+                <div class="quantity-selector">
+                    <span style="font-weight: 600; color: var(--dark-color); font-size: 1.1rem;">Số lượng:</span>
+                    <button class="qty-btn" id="btn-minus"><i class="fa-solid fa-minus"></i></button>
+                    <input type="number" class="qty-input" id="qty-input" value="1" min="1">
+                    <button class="qty-btn" id="btn-plus"><i class="fa-solid fa-plus"></i></button>
+                    <span style="margin-left: 20px; color: var(--text-muted);">Kho: <span id="detail-stock" style="font-weight:600; color:var(--text-color);">100</span></span>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-outline btn-large">
+                        <i class="fa-solid fa-cart-plus"></i> Thêm vào giỏ
+                    </button>
+                    <button class="btn btn-primary btn-large">
+                        Mua ngay <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <!-- Vẫn giữ footer như cũ -->
+                <div class="footer-col">
+                    <h3><i class="fa-solid fa-store"></i> ShopNexus</h3>
+                    <p style="color: #adb5bd; line-height: 1.8;">Nền tảng mua sắm trực tuyến đáng tin cậy. Mang đến cho bạn trải nghiệm tuyệt vời nhất với hàng ngàn sản phẩm đa dạng.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Liên kết nhanh</h3>
+                    <ul>
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="product.html">Sản phẩm</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Kết nối</h3>
+                    <div style="display: flex; gap: 15px; margin-top: 15px;">
+                        <a href="javascript:void(0)" style="background: rgba(255,255,255,0.1); width: 45px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: white;"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ShopNexus. Thực tập phát triển API và Frontend.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="./assets/js/product-detail.js"></script>
+</body>
+</html>

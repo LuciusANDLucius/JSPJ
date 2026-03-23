@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Test</title>
+</head>
+<body>
+    <script type="module">
+        import { me } from "./services/authServices.js";
+
+        const checkMyProfile = async () => {
+            try {
+                const userData = await me();
+                console.log("Thông tin của tôi:", userData);
+                
+                if (userData) {
+                    document.body.innerHTML += `<h3>Chào, ${userData.fullname}!</h3>`;
+                }
+            } catch (error) {
+                console.error("Lỗi:", error);
+                document.body.innerHTML += `<p style="color:red">Không lấy được profile. Hãy đăng nhập trước!</p>`;
+            }
+        }
+
+        checkMyProfile();
+    </script>
+</body>
+</html>

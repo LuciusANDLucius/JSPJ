@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Change Password</title>
+</head>
+<body>
+
+    <script type="module">
+       
+        import { changePassword } from "./services/authServices.js";
+
+        let data = {
+            "oldPass": "1234567",
+            "newPass": "123456"
+        };
+
+        const testChangePassword = async (data) => {
+            console.log("changepass:", data);
+            try {
+              
+                const result = await changePassword(data);
+                console.log("Thành công:", result.message);
+            }
+            catch (error) {
+                console.error("Lỗi đổi mật khẩu:");
+              
+                console.log(error.response ? error.response.data.error : error.message);
+            }
+        }
+
+        // BẮT BUỘC: Phải gọi hàm thì nó mới chạy
+        testChangePassword(data);
+    </script>
+</body>
+</html>
